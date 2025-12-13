@@ -24,25 +24,12 @@ describe('roomRegistry (integration)', () => {
     const ids = getAllRoomIds();
 
     ids.forEach((id) => {
-      assert.ok(
-        roomExists(id),
-        `room "${id}" should be verified by roomExists`,
-      );
+      assert.ok(roomExists(id), `room "${id}" should be verified by roomExists`);
 
       const room = getRoomById(id);
-      assert.ok(
-        room instanceof Room,
-        `room "${id}" should be a Room instance`,
-      );
-      assert.strictEqual(
-        room.id,
-        id,
-        `room ID should match request for "${id}"`,
-      );
-      assert.ok(
-        Array.isArray(room.events),
-        `room "${id}" should have events array`,
-      );
+      assert.ok(room instanceof Room, `room "${id}" should be a Room instance`);
+      assert.strictEqual(room.id, id, `room ID should match request for "${id}"`);
+      assert.ok(Array.isArray(room.events), `room "${id}" should have events array`);
     });
   });
 
@@ -66,7 +53,7 @@ describe('roomRegistry (integration)', () => {
         assert.strictEqual(
           exists,
           false,
-          `roomExists should be false for non-existent room: ${id}`,
+          `roomExists should be false for non-existent room: ${id}`
         );
       }
     });
@@ -90,15 +77,11 @@ describe('roomRegistry (integration)', () => {
       const room = getRoomById(id);
       const exists = roomExists(id);
 
-      assert.strictEqual(
-        room,
-        null,
-        `getRoomById should return null for non-existent ID "${id}"`,
-      );
+      assert.strictEqual(room, null, `getRoomById should return null for non-existent ID "${id}"`);
       assert.strictEqual(
         exists,
         false,
-        `roomExists should return false for non-existent ID "${id}"`,
+        `roomExists should return false for non-existent ID "${id}"`
       );
     });
   });
@@ -119,7 +102,7 @@ describe('roomRegistry (integration)', () => {
       assert.strictEqual(
         consoleWarnCalls.length,
         0,
-        'no console.warn calls should occur for valid room IDs',
+        'no console.warn calls should occur for valid room IDs'
       );
     } finally {
       console.warn = origConsoleWarn;

@@ -22,7 +22,7 @@ import { AudioManager, audioManager } from '../../src/client/utils/AudioManager.
 function assertApproxEqual(actual, expected, message, epsilon = 1e-10) {
   assert.ok(
     Math.abs(actual - expected) < epsilon,
-    `${message} (expected ~${expected}, got ${actual})`,
+    `${message} (expected ~${expected}, got ${actual})`
   );
 }
 
@@ -78,7 +78,7 @@ describe('AudioManager (unit)', () => {
       assert.strictEqual(
         mockAudioInstances[0].src,
         'sounds/test.mp3',
-        'Audio src should match the provided path',
+        'Audio src should match the provided path'
       );
     });
 
@@ -87,7 +87,11 @@ describe('AudioManager (unit)', () => {
 
       const { audio, baseVolume } = manager.sounds['test-sound'];
       assert.strictEqual(baseVolume, 0.5, 'baseVolume should be stored');
-      assert.strictEqual(audio.volume, 0.5, 'Audio volume should equal baseVolume when masterVolume=1');
+      assert.strictEqual(
+        audio.volume,
+        0.5,
+        'Audio volume should equal baseVolume when masterVolume=1'
+      );
     });
 
     it('applies master volume when loading a sound', () => {
@@ -95,11 +99,7 @@ describe('AudioManager (unit)', () => {
       manager.load('test-sound', 'sounds/test.mp3', 0.8);
 
       const { audio } = manager.sounds['test-sound'];
-      assertApproxEqual(
-        audio.volume,
-        0.4,
-        'Audio volume should be baseVolume * masterVolume',
-      );
+      assertApproxEqual(audio.volume, 0.4, 'Audio volume should be baseVolume * masterVolume');
     });
 
     it('defaults baseVolume to 1 when not specified', () => {
@@ -117,11 +117,15 @@ describe('AudioManager (unit)', () => {
       manager.load('test-sound', 'sounds/new.mp3', 0.7);
       const { audio: secondAudio, baseVolume } = manager.sounds['test-sound'];
 
-      assert.notStrictEqual(firstAudio, secondAudio, 'second load should create a new Audio instance');
+      assert.notStrictEqual(
+        firstAudio,
+        secondAudio,
+        'second load should create a new Audio instance'
+      );
       assert.strictEqual(
         secondAudio.src,
         'sounds/new.mp3',
-        'second load should overwrite src for the same name',
+        'second load should overwrite src for the same name'
       );
       assert.strictEqual(baseVolume, 0.7, 'baseVolume should be updated on overwrite');
     });
@@ -162,7 +166,7 @@ describe('AudioManager (unit)', () => {
     it('does nothing and does not throw if sound is not loaded', () => {
       assert.doesNotThrow(
         () => manager.play('nonexistent-sound'),
-        'play() should not throw for unknown sound names',
+        'play() should not throw for unknown sound names'
       );
     });
 
@@ -180,7 +184,7 @@ describe('AudioManager (unit)', () => {
       try {
         assert.doesNotThrow(
           () => manager.play('test-sound'),
-          'play() should catch underlying Audio.play() rejections',
+          'play() should catch underlying Audio.play() rejections'
         );
 
         await Promise.resolve(); // allow catch() to run
@@ -221,7 +225,7 @@ describe('AudioManager (unit)', () => {
     it('does nothing and does not throw if sound is not loaded', () => {
       assert.doesNotThrow(
         () => manager.stop('nonexistent-sound'),
-        'stop() should not throw for unknown sound names',
+        'stop() should not throw for unknown sound names'
       );
     });
   });
@@ -247,12 +251,12 @@ describe('AudioManager (unit)', () => {
       assertApproxEqual(
         manager.sounds['sound-1'].audio.volume,
         0.25,
-        'sound-1 volume should be baseVolume * masterVolume',
+        'sound-1 volume should be baseVolume * masterVolume'
       );
       assertApproxEqual(
         manager.sounds['sound-2'].audio.volume,
         0.4,
-        'sound-2 volume should be baseVolume * masterVolume',
+        'sound-2 volume should be baseVolume * masterVolume'
       );
     });
 
@@ -263,7 +267,7 @@ describe('AudioManager (unit)', () => {
       assertApproxEqual(
         manager.sounds['new-sound'].audio.volume,
         0.3, // 0.6 * 0.5
-        'newly loaded sound should honor current masterVolume',
+        'newly loaded sound should honor current masterVolume'
       );
     });
 
@@ -274,14 +278,14 @@ describe('AudioManager (unit)', () => {
       assertApproxEqual(
         manager.sounds['test-sound'].audio.volume,
         0,
-        'volume should be 0 when masterVolume is 0',
+        'volume should be 0 when masterVolume is 0'
       );
 
       manager.setMasterVolume(100);
       assertApproxEqual(
         manager.sounds['test-sound'].audio.volume,
         0.5,
-        'volume should restore to baseVolume when masterVolume is 1',
+        'volume should restore to baseVolume when masterVolume is 1'
       );
     });
   });
@@ -291,7 +295,7 @@ describe('AudioManager (unit)', () => {
       assert.ok(audioManager, 'audioManager should be exported');
       assert.ok(
         audioManager instanceof AudioManager,
-        'audioManager should be an instance of AudioManager',
+        'audioManager should be an instance of AudioManager'
       );
     });
 
@@ -316,28 +320,12 @@ describe('AudioManager (unit)', () => {
       manager.play('music', true);
       manager.play('sfx', false);
 
-      assert.strictEqual(
-        manager.sounds['music'].audio.playing,
-        true,
-        'music should be playing',
-      );
-      assert.strictEqual(
-        manager.sounds['sfx'].audio.playing,
-        true,
-        'sfx should be playing',
-      );
+      assert.strictEqual(manager.sounds['music'].audio.playing, true, 'music should be playing');
+      assert.strictEqual(manager.sounds['sfx'].audio.playing, true, 'sfx should be playing');
 
       manager.stop('music');
-      assert.strictEqual(
-        manager.sounds['music'].audio.playing,
-        false,
-        'music should be stopped',
-      );
-      assert.strictEqual(
-        manager.sounds['sfx'].audio.playing,
-        true,
-        'sfx should still be playing',
-      );
+      assert.strictEqual(manager.sounds['music'].audio.playing, false, 'music should be stopped');
+      assert.strictEqual(manager.sounds['sfx'].audio.playing, true, 'sfx should still be playing');
     });
 
     it('adjusts volumes of all sounds proportionally when master volume changes', () => {
@@ -349,12 +337,12 @@ describe('AudioManager (unit)', () => {
       assertApproxEqual(
         manager.sounds['sound-1'].audio.volume,
         0.3, // 0.4 * 0.75
-        'sound-1 volume should be scaled by masterVolume',
+        'sound-1 volume should be scaled by masterVolume'
       );
       assertApproxEqual(
         manager.sounds['sound-2'].audio.volume,
         0.6, // 0.8 * 0.75
-        'sound-2 volume should be scaled by masterVolume',
+        'sound-2 volume should be scaled by masterVolume'
       );
 
       manager.setMasterVolume(25); // 0.25
@@ -362,12 +350,12 @@ describe('AudioManager (unit)', () => {
       assertApproxEqual(
         manager.sounds['sound-1'].audio.volume,
         0.1, // 0.4 * 0.25
-        'sound-1 volume should be updated after masterVolume changes again',
+        'sound-1 volume should be updated after masterVolume changes again'
       );
       assertApproxEqual(
         manager.sounds['sound-2'].audio.volume,
         0.2, // 0.8 * 0.25
-        'sound-2 volume should be updated after masterVolume changes again',
+        'sound-2 volume should be updated after masterVolume changes again'
       );
     });
   });

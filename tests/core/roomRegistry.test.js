@@ -29,11 +29,7 @@ describe('roomRegistry (unit)', () => {
       const room = getRoomById('Test Room');
 
       assert.ok(room.id, 'room should have an id property');
-      assert.strictEqual(
-        room.id,
-        'Test Room',
-        'room id should match requested ID',
-      );
+      assert.strictEqual(room.id, 'Test Room', 'room id should match requested ID');
       assert.ok(Array.isArray(room.events), 'room should have events array');
     });
 
@@ -47,14 +43,10 @@ describe('roomRegistry (unit)', () => {
       try {
         const result = getRoomById('NonexistentRoom123');
 
-        assert.strictEqual(
-          result,
-          null,
-          'getRoomById should return null for invalid ID',
-        );
+        assert.strictEqual(result, null, 'getRoomById should return null for invalid ID');
         assert.ok(
           consoleWarnCalls.some((msg) => msg.includes('NonexistentRoom123')),
-          'console.warn should log warning with room ID',
+          'console.warn should log warning with room ID'
         );
       } finally {
         console.warn = origConsoleWarn;
@@ -64,32 +56,20 @@ describe('roomRegistry (unit)', () => {
     it('returns null for undefined room ID without crashing', () => {
       const result = getRoomById(undefined);
 
-      assert.strictEqual(
-        result,
-        null,
-        'getRoomById should handle undefined gracefully',
-      );
+      assert.strictEqual(result, null, 'getRoomById should handle undefined gracefully');
     });
 
     it('returns null for empty string room ID', () => {
       const result = getRoomById('');
 
-      assert.strictEqual(
-        result,
-        null,
-        'getRoomById should return null for empty string',
-      );
+      assert.strictEqual(result, null, 'getRoomById should return null for empty string');
     });
 
     it('returns the same room instance on repeated calls', () => {
       const room1 = getRoomById('Test Room');
       const room2 = getRoomById('Test Room');
 
-      assert.strictEqual(
-        room1,
-        room2,
-        'repeated calls with same ID should return same instance',
-      );
+      assert.strictEqual(room1, room2, 'repeated calls with same ID should return same instance');
     });
 
     it('is case-sensitive when matching room IDs', () => {
@@ -97,11 +77,7 @@ describe('roomRegistry (unit)', () => {
       const lowerCaseRoom = getRoomById('test room');
 
       assert.ok(room, 'exact case match should return room');
-      assert.strictEqual(
-        lowerCaseRoom,
-        null,
-        'different case should return null',
-      );
+      assert.strictEqual(lowerCaseRoom, null, 'different case should return null');
     });
   });
 
@@ -116,10 +92,7 @@ describe('roomRegistry (unit)', () => {
     it('includes the Test Room ID', () => {
       const ids = getAllRoomIds();
 
-      assert.ok(
-        ids.includes('Test Room'),
-        'Test Room should be included in room IDs list',
-      );
+      assert.ok(ids.includes('Test Room'), 'Test Room should be included in room IDs list');
     });
 
     it('all returned IDs correspond to valid rooms', () => {
@@ -135,15 +108,11 @@ describe('roomRegistry (unit)', () => {
       const ids1 = getAllRoomIds();
       const ids2 = getAllRoomIds();
 
-      assert.strictEqual(
-        ids1.length,
-        ids2.length,
-        'room count should be consistent',
-      );
+      assert.strictEqual(ids1.length, ids2.length, 'room count should be consistent');
       assert.deepStrictEqual(
         [...ids1].sort(),
         [...ids2].sort(),
-        'room IDs list should be consistent',
+        'room IDs list should be consistent'
       );
     });
 
@@ -151,11 +120,7 @@ describe('roomRegistry (unit)', () => {
       const ids = getAllRoomIds();
       const uniqueIds = new Set(ids);
 
-      assert.strictEqual(
-        ids.length,
-        uniqueIds.size,
-        'no duplicate room IDs should exist',
-      );
+      assert.strictEqual(ids.length, uniqueIds.size, 'no duplicate room IDs should exist');
     });
   });
 
@@ -163,51 +128,31 @@ describe('roomRegistry (unit)', () => {
     it('returns true for registered room IDs', () => {
       const exists = roomExists('Test Room');
 
-      assert.strictEqual(
-        exists,
-        true,
-        'roomExists should return true for valid room ID',
-      );
+      assert.strictEqual(exists, true, 'roomExists should return true for valid room ID');
     });
 
     it('returns false for non-existent room IDs', () => {
       const exists = roomExists('NonexistentRoom456');
 
-      assert.strictEqual(
-        exists,
-        false,
-        'roomExists should return false for invalid room ID',
-      );
+      assert.strictEqual(exists, false, 'roomExists should return false for invalid room ID');
     });
 
     it('returns false for undefined room ID', () => {
       const exists = roomExists(undefined);
 
-      assert.strictEqual(
-        exists,
-        false,
-        'roomExists should return false for undefined',
-      );
+      assert.strictEqual(exists, false, 'roomExists should return false for undefined');
     });
 
     it('returns false for empty string room ID', () => {
       const exists = roomExists('');
 
-      assert.strictEqual(
-        exists,
-        false,
-        'roomExists should return false for empty string',
-      );
+      assert.strictEqual(exists, false, 'roomExists should return false for empty string');
     });
 
     it('returns false for null room ID', () => {
       const exists = roomExists(null);
 
-      assert.strictEqual(
-        exists,
-        false,
-        'roomExists should return false for null',
-      );
+      assert.strictEqual(exists, false, 'roomExists should return false for null');
     });
 
     it('is case-sensitive when checking room existence', () => {
@@ -215,11 +160,7 @@ describe('roomRegistry (unit)', () => {
       const wrongCase = roomExists('test room');
 
       assert.strictEqual(exists, true, 'exact case should return true');
-      assert.strictEqual(
-        wrongCase,
-        false,
-        'different case should return false',
-      );
+      assert.strictEqual(wrongCase, false, 'different case should return false');
     });
 
     it('matches getAllRoomIds() results for existing rooms', () => {
@@ -233,39 +174,22 @@ describe('roomRegistry (unit)', () => {
   describe('TEST_ROOM export', () => {
     it('exports the Test Room instance', () => {
       assert.ok(TEST_ROOM, 'TEST_ROOM should be exported');
-      assert.ok(
-        TEST_ROOM instanceof Room,
-        'TEST_ROOM should be a Room instance',
-      );
+      assert.ok(TEST_ROOM instanceof Room, 'TEST_ROOM should be a Room instance');
     });
 
     it('TEST_ROOM has the correct ID', () => {
-      assert.strictEqual(
-        TEST_ROOM.id,
-        'Test Room',
-        'TEST_ROOM.id should be "Test Room"',
-      );
+      assert.strictEqual(TEST_ROOM.id, 'Test Room', 'TEST_ROOM.id should be "Test Room"');
     });
 
     it('TEST_ROOM matches getRoomById result', () => {
       const retrieved = getRoomById('Test Room');
 
-      assert.strictEqual(
-        TEST_ROOM,
-        retrieved,
-        'TEST_ROOM should match getRoomById("Test Room")',
-      );
+      assert.strictEqual(TEST_ROOM, retrieved, 'TEST_ROOM should match getRoomById("Test Room")');
     });
 
     it('TEST_ROOM has events array', () => {
-      assert.ok(
-        Array.isArray(TEST_ROOM.events),
-        'TEST_ROOM should have events array',
-      );
-      assert.ok(
-        TEST_ROOM.events.length > 0,
-        'TEST_ROOM should have at least one event',
-      );
+      assert.ok(Array.isArray(TEST_ROOM.events), 'TEST_ROOM should have events array');
+      assert.ok(TEST_ROOM.events.length > 0, 'TEST_ROOM should have at least one event');
     });
   });
 });

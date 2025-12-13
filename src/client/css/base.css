@@ -65,3 +65,33 @@ body.grabbed {
     url('../../assets/icons/cursor-icons/link-select-grab.png') 0 0,
     grabbing !important;
 }
+/* NoScript Warning */
+.noscript-warning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-primary);
+  text-align: center;
+  padding: 20px;
+}
+
+.noscript-warning h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--color-text-gold);
+}
+
+.noscript-message {
+  font-size: 1.2rem;
+  max-width: 400px;
+}
+
+.noscript-hint {
+  font-size: 1rem;
+  margin-top: 1rem;
+  color: var(--color-text-secondary);
+}
