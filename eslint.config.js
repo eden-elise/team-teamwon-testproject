@@ -4,17 +4,14 @@ import eslintConfigPrettier from 'eslint-config-prettier';
 
 export default [
     js.configs.recommended,
-
-    // Prettier config (disables conflicting rules)
     eslintConfigPrettier,
-
-    // Main configuration
     {
         files: ['src/**/*.js'],
         languageOptions: {
             ecmaVersion: 'latest',
             sourceType: 'module',
             globals: {
+                // Browser globals
                 window: 'readonly',
                 document: 'readonly',
                 console: 'readonly',
@@ -33,7 +30,14 @@ export default [
                 clearTimeout: 'readonly',
                 clearInterval: 'readonly',
                 requestAnimationFrame: 'readonly',
+                cancelAnimationFrame: 'readonly',
                 fetch: 'readonly',
+                alert: 'readonly',
+                getComputedStyle: 'readonly',
+                customElements: 'readonly',
+                FileReader: 'readonly',
+                performance: 'readonly',
+                DOMMatrix: 'readonly',
                 // Project-specific globals
                 Phaser: 'readonly',
             },
@@ -47,7 +51,6 @@ export default [
             'prettier/prettier': 'error',
         },
     },
-
     {
         ignores: ['node_modules/', 'docs/', 'src/assets/**'],
     },
