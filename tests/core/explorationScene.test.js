@@ -124,7 +124,9 @@ describe('ExplorationSceneController (unit)', () => {
           if (opts.onComplete) setTimeout(opts.onComplete, 0);
         };
         el.resize = async () => {};
-        el.clear = () => { el._cleared = true; };
+        el.clear = () => {
+          el._cleared = true;
+        };
         el.getQueueLength = () => 0;
         el.isActive = () => false;
 
@@ -191,11 +193,7 @@ describe('ExplorationSceneController (unit)', () => {
         'hidden',
         'player section should start hidden'
       );
-      assert.strictEqual(
-        npcSection.style.visibility,
-        'hidden',
-        'npc section should start hidden'
-      );
+      assert.strictEqual(npcSection.style.visibility, 'hidden', 'npc section should start hidden');
 
       assert.ok(controller.typewriterController, 'typewriterController should be set');
       assert.strictEqual(
@@ -212,7 +210,9 @@ describe('ExplorationSceneController (unit)', () => {
       const controller = new ExplorationSceneController(room, player);
 
       let called = false;
-      controller.skipCutscene = () => { called = true; };
+      controller.skipCutscene = () => {
+        called = true;
+      };
 
       const btn = document.getElementById('skip-cutscene-btn');
       btn.click();
@@ -264,12 +264,16 @@ describe('ExplorationSceneController (unit)', () => {
       let callbackCalled = false;
       let nextEventCalled = false;
 
-      controller.processNextEvent = async () => { nextEventCalled = true; };
+      controller.processNextEvent = async () => {
+        nextEventCalled = true;
+      };
 
       const choices = [
         {
           text: 'Yes',
-          callback: async () => { callbackCalled = true; },
+          callback: async () => {
+            callbackCalled = true;
+          },
         },
       ];
 
@@ -335,13 +339,17 @@ describe('ExplorationSceneController (unit)', () => {
 
       controller.currentEventIndex = 0;
 
-      controller.typewriterController.clear = () => { controller.typewriterController._cleared = true; };
+      controller.typewriterController.clear = () => {
+        controller.typewriterController._cleared = true;
+      };
 
       const choiceContainer = document.getElementById('choice-container');
       choiceContainer.innerHTML = '<button>dummy</button>';
 
       let nextEventCalled = false;
-      controller.processNextEvent = async () => { nextEventCalled = true; };
+      controller.processNextEvent = async () => {
+        nextEventCalled = true;
+      };
 
       controller.skipCutscene();
       await new Promise((r) => setTimeout(r, 0));
@@ -355,15 +363,8 @@ describe('ExplorationSceneController (unit)', () => {
         controller.typewriterController._cleared,
         'skipCutscene should clear dialogue via typewriterController.clear()'
       );
-      assert.strictEqual(
-        choiceContainer.innerHTML,
-        '',
-        'skipCutscene should clear choices'
-      );
-      assert.ok(
-        nextEventCalled,
-        'skipCutscene should call processNextEvent at the new index'
-      );
+      assert.strictEqual(choiceContainer.innerHTML, '', 'skipCutscene should clear choices');
+      assert.ok(nextEventCalled, 'skipCutscene should call processNextEvent at the new index');
     });
   });
 
@@ -381,7 +382,9 @@ describe('ExplorationSceneController (unit)', () => {
       controller.addCustomChoices([
         {
           text: 'Opt',
-          callback: async () => { callbackInvoked = true; },
+          callback: async () => {
+            callbackInvoked = true;
+          },
         },
       ]);
 

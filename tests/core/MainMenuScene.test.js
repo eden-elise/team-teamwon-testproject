@@ -203,8 +203,7 @@ describe('MainMenuSceneController (unit)', () => {
      * tests complete faster than animations can finish. We replace with a no-op
      * to prevent timeout-related test failures and unnecessary delays.
      */
-    origStartAnimationSequence =
-      MainMenuSceneController.prototype.startAnimationSequence;
+    origStartAnimationSequence = MainMenuSceneController.prototype.startAnimationSequence;
     MainMenuSceneController.prototype.startAnimationSequence = function () {
       // Intentionally disabled for test speed and isolation
     };
@@ -225,8 +224,7 @@ describe('MainMenuSceneController (unit)', () => {
     /**
      * Restore all patched prototype methods and globals to their original state.
      */
-    MainMenuSceneController.prototype.startAnimationSequence =
-      origStartAnimationSequence;
+    MainMenuSceneController.prototype.startAnimationSequence = origStartAnimationSequence;
 
     gameState.getFullSaveData = origGetFullSaveData;
     restoreAudio();
@@ -261,9 +259,7 @@ describe('MainMenuSceneController (unit)', () => {
 
       createController();
 
-      const loadingCalls = audioPlayCalls.filter(
-        (c) => c.name === 'loading-screen',
-      );
+      const loadingCalls = audioPlayCalls.filter((c) => c.name === 'loading-screen');
       assert.strictEqual(loadingCalls.length, 1);
       assert.strictEqual(loadingCalls[0].loop, true);
     });
@@ -322,10 +318,7 @@ describe('MainMenuSceneController (unit)', () => {
         click('btn-play');
 
         assert.ok(called, 'showSecondaryMenu should be called');
-        assert.ok(
-          audioPlayed('button-click'),
-          'button-click should be played on Play',
-        );
+        assert.ok(audioPlayed('button-click'), 'button-click should be played on Play');
       } finally {
         MainMenuSceneController.prototype.showSecondaryMenu = original;
       }
@@ -346,10 +339,7 @@ describe('MainMenuSceneController (unit)', () => {
         click('btn-exit');
 
         assert.ok(called, 'showExitConfirmation should be called');
-        assert.ok(
-          audioPlayed('button-click'),
-          'button-click should be played on Exit',
-        );
+        assert.ok(audioPlayed('button-click'), 'button-click should be played on Exit');
       } finally {
         MainMenuSceneController.prototype.showExitConfirmation = original;
       }
@@ -509,25 +499,21 @@ describe('MainMenuSceneController (unit)', () => {
         const ctrl = createController();
 
         // We only care about the interruption / skip; music is handled by init()
-        document.dispatchEvent(
-          new dom.window.Event('keydown', { bubbles: true }),
-        );
+        document.dispatchEvent(new dom.window.Event('keydown', { bubbles: true }));
 
         assert.strictEqual(ctrl.userInterrupted, true);
         assert.strictEqual(
           skipCalls,
           1,
-          'skipToButtons should be called exactly once on first input',
+          'skipToButtons should be called exactly once on first input'
         );
 
         // Second input should not trigger again due to { once: true } listener
-        document.dispatchEvent(
-          new dom.window.Event('keydown', { bubbles: true }),
-        );
+        document.dispatchEvent(new dom.window.Event('keydown', { bubbles: true }));
         assert.strictEqual(
           skipCalls,
           1,
-          'skipToButtons should not be called again on subsequent input',
+          'skipToButtons should not be called again on subsequent input'
         );
       } finally {
         MainMenuSceneController.prototype.skipToButtons = original;

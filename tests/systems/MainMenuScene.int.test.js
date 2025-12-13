@@ -219,11 +219,11 @@ describe('MainMenuSceneController (integration)', () => {
     assert.strictEqual(
       continueContainer.style.display,
       'flex',
-      'continue container should be visible when save exists',
+      'continue container should be visible when save exists'
     );
     assert.ok(
       saveInfo.innerHTML.includes('Level'),
-      'save info should show level from real gameState save',
+      'save info should show level from real gameState save'
     );
   });
 
@@ -242,12 +242,9 @@ describe('MainMenuSceneController (integration)', () => {
 
     assert.ok(
       audioStopCalls.some((c) => c.name === 'loading-screen'),
-      'loading-screen should be stopped when starting a new game',
+      'loading-screen should be stopped when starting a new game'
     );
-    assert.ok(
-      callbackCalls.includes('newGame'),
-      'onNewGame should be called in integration flow',
-    );
+    assert.ok(callbackCalls.includes('newGame'), 'onNewGame should be called in integration flow');
   });
 
   it('continue flow with real save stops loading-screen and invokes onContinue', () => {
@@ -267,12 +264,9 @@ describe('MainMenuSceneController (integration)', () => {
 
     assert.ok(
       audioStopCalls.some((c) => c.name === 'loading-screen'),
-      'loading-screen should be stopped on continue from real save',
+      'loading-screen should be stopped on continue from real save'
     );
-    assert.ok(
-      callbackCalls.includes('continue'),
-      'onContinue should be called in continue flow',
-    );
+    assert.ok(callbackCalls.includes('continue'), 'onContinue should be called in continue flow');
   });
 
   it('user input interrupts intro once and does not replay loading music', () => {
@@ -286,52 +280,38 @@ describe('MainMenuSceneController (integration)', () => {
 
       createController({});
 
-      const loadingCalls = audioPlayCalls.filter(
-        (c) => c.name === 'loading-screen',
-      );
-      assert.strictEqual(
-        loadingCalls.length,
-        1,
-        'loading-screen music should start once on init',
-      );
-      assert.strictEqual(
-        loadingCalls[0].loop,
-        true,
-        'loading-screen music should loop on init',
-      );
+      const loadingCalls = audioPlayCalls.filter((c) => c.name === 'loading-screen');
+      assert.strictEqual(loadingCalls.length, 1, 'loading-screen music should start once on init');
+      assert.strictEqual(loadingCalls[0].loop, true, 'loading-screen music should loop on init');
 
       const beforeCount = audioPlayCalls.length;
 
       // First user input
-      document.dispatchEvent(
-        new dom.window.Event('keydown', { bubbles: true }),
-      );
+      document.dispatchEvent(new dom.window.Event('keydown', { bubbles: true }));
 
       assert.strictEqual(
         skipCalls,
         1,
-        'skipToButtons should be called exactly once on first user input',
+        'skipToButtons should be called exactly once on first user input'
       );
       assert.strictEqual(
         audioPlayCalls.length,
         beforeCount,
-        'no new loading-screen play calls on first user input',
+        'no new loading-screen play calls on first user input'
       );
 
       // Second user input should have no effect due to { once: true }
-      document.dispatchEvent(
-        new dom.window.Event('keydown', { bubbles: true }),
-      );
+      document.dispatchEvent(new dom.window.Event('keydown', { bubbles: true }));
 
       assert.strictEqual(
         skipCalls,
         1,
-        'skipToButtons should not be called again on subsequent input',
+        'skipToButtons should not be called again on subsequent input'
       );
       assert.strictEqual(
         audioPlayCalls.length,
         beforeCount,
-        'no additional loading-screen play calls after first input',
+        'no additional loading-screen play calls after first input'
       );
     } finally {
       MainMenuSceneController.prototype.skipToButtons = origSkipToButtons;
