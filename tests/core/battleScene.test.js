@@ -323,7 +323,11 @@ describe('BattleSceneController (unit)', () => {
     ];
     const ctrl = createController(mockPlayer, mockEnemy, '', inventory);
     assert.strictEqual(ctrl.inventory.length, 2, 'inventory should have 2 items');
-    assert.strictEqual(ctrl.inventory[0].name, 'Health Potion', 'first item should be Health Potion');
+    assert.strictEqual(
+      ctrl.inventory[0].name,
+      'Health Potion',
+      'first item should be Health Potion'
+    );
     assert.strictEqual(ctrl.inventory[0].quantity, 2, 'first item should have quantity 2');
   });
 
@@ -340,7 +344,10 @@ describe('BattleSceneController (unit)', () => {
     const playerHPText = getById('player-hp-text');
 
     assert.ok(playerName.textContent.length > 0, 'player name should be set');
-    assert.ok(playerHPText.textContent.includes(String(mockPlayer.currentHP)), 'player HP text should show current HP');
+    assert.ok(
+      playerHPText.textContent.includes(String(mockPlayer.currentHP)),
+      'player HP text should show current HP'
+    );
   });
 
   it('updateEntityStats sets enemy name and HP text', () => {
@@ -352,7 +359,10 @@ describe('BattleSceneController (unit)', () => {
     const enemyHPText = getById('enemy-hp-text');
 
     assert.ok(enemyName.textContent.length > 0, 'enemy name should be set');
-    assert.ok(enemyHPText.textContent.includes(String(mockEnemy.currentHP)), 'enemy HP text should show current HP');
+    assert.ok(
+      enemyHPText.textContent.includes(String(mockEnemy.currentHP)),
+      'enemy HP text should show current HP'
+    );
   });
 
   // ------------------------------------------------------------------------------------
@@ -423,7 +433,9 @@ describe('BattleSceneController (unit)', () => {
     ctrl.disableActionButtons();
 
     const container = getById('action-container');
-    let allDisabledAfterDisable = Array.from(container.querySelectorAll('button')).every((btn) => btn.disabled);
+    let allDisabledAfterDisable = Array.from(container.querySelectorAll('button')).every(
+      (btn) => btn.disabled
+    );
     assert.ok(allDisabledAfterDisable, 'pre-condition: all buttons should be disabled first');
 
     ctrl.enableActionButtons();
@@ -486,7 +498,10 @@ describe('BattleSceneController (unit)', () => {
     // The back button triggers showActionButtons via click
     backBtn.click();
 
-    assert.strictEqual(ctrl.uiState, 'actions', 'uiState should return to "actions" after clicking back');
+    assert.strictEqual(
+      ctrl.uiState,
+      'actions',
+      'uiState should return to "actions" after clicking back'
+    );
   });
 });
-

@@ -34,7 +34,7 @@ describe('CharacterSelectSceneController (node:test + jsdom)', () => {
         </div>
         <button id="btn-start-game"></button>
       </body></html>`,
-      { url: 'http://localhost/' },
+      { url: 'http://localhost/' }
     );
 
     /**
@@ -91,22 +91,16 @@ describe('CharacterSelectSceneController (node:test + jsdom)', () => {
     // Verify loading-screen was stopped during init
     assert.ok(
       calls.find((c) => c.method === 'stop' && c.name === 'loading-screen'),
-      'loading-screen should be stopped on init',
+      'loading-screen should be stopped on init'
     );
 
     /**
      * Character choice music should be played in a loop to provide
      * continuous background audio during character selection.
      */
-    const playChoice = calls.find(
-      (c) => c.method === 'play' && c.name === 'character-choice',
-    );
+    const playChoice = calls.find((c) => c.method === 'play' && c.name === 'character-choice');
     assert.ok(playChoice, 'character-choice should be played on init');
-    assert.equal(
-      playChoice.loop,
-      true,
-      'character-choice should be played in loop',
-    );
+    assert.equal(playChoice.loop, true, 'character-choice should be played in loop');
   });
 
   it('renders character cards into #character-list', () => {
@@ -117,7 +111,7 @@ describe('CharacterSelectSceneController (node:test + jsdom)', () => {
     assert.equal(
       cards.length,
       controller.characters.length,
-      'number of cards should equal number of characters',
+      'number of cards should equal number of characters'
     );
   });
 
@@ -144,7 +138,7 @@ describe('CharacterSelectSceneController (node:test + jsdom)', () => {
     assert.equal(
       controller.selectedCharacter.id,
       controller.characters[0].id,
-      'selectedCharacter should match first character',
+      'selectedCharacter should match first character'
     );
 
     // Verify info panel elements were populated
@@ -153,49 +147,29 @@ describe('CharacterSelectSceneController (node:test + jsdom)', () => {
     const sprite = document.getElementById('info-sprite').src;
     const stats = document.getElementById('info-stats').innerHTML;
 
-    assert.ok(
-      name && name.trim().length > 0,
-      'character name should be populated',
-    );
-    assert.ok(
-      desc && desc.trim().length > 0,
-      'character description should be populated',
-    );
+    assert.ok(name && name.trim().length > 0, 'character name should be populated');
+    assert.ok(desc && desc.trim().length > 0, 'character description should be populated');
     assert.ok(sprite && sprite.length > 0, 'sprite src should be set');
-    assert.ok(
-      stats.includes('Attack'),
-      'stats panel should contain Attack label',
-    );
+    assert.ok(stats.includes('Attack'), 'stats panel should contain Attack label');
 
     /**
      * A button-click sound should play when the user selects a character
      * to provide immediate audio feedback.
      */
-    const buttonClick = calls.find(
-      (c) => c.method === 'play' && c.name === 'button-click',
-    );
-    assert.ok(
-      buttonClick,
-      'button-click sound should be played when selecting a character',
-    );
+    const buttonClick = calls.find((c) => c.method === 'play' && c.name === 'button-click');
+    assert.ok(buttonClick, 'button-click sound should be played when selecting a character');
   });
 
   it('handleStartGame does nothing when no selection, and calls callback after selection', () => {
     const picked = [];
-    const controller = new CharacterSelectSceneController((c) =>
-      picked.push(c),
-    );
+    const controller = new CharacterSelectSceneController((c) => picked.push(c));
 
     /**
      * Before a character is selected, clicking the start button should
      * have no effect. The callback should not fire.
      */
     controller.handleStartGame();
-    assert.equal(
-      picked.length,
-      0,
-      'callback should not be called if no character selected',
-    );
+    assert.equal(picked.length, 0, 'callback should not be called if no character selected');
 
     // Select first character
     const container = document.getElementById('character-list');
@@ -218,19 +192,12 @@ describe('CharacterSelectSceneController (node:test + jsdom)', () => {
      * When the start button is clicked, the character choice music should
      * stop and the selection callback should be invoked with the chosen character.
      */
-    const stopChoice = calls.find(
-      (c) => c.method === 'stop' && c.name === 'character-choice',
-    );
+    const stopChoice = calls.find((c) => c.method === 'stop' && c.name === 'character-choice');
     assert.ok(stopChoice, 'stop character-choice should be called');
 
     // Audio feedback should play for the button press
-    const buttonClick = calls.find(
-      (c) => c.method === 'play' && c.name === 'button-click',
-    );
-    assert.ok(
-      buttonClick,
-      'button-click sound should be played when clicking start button',
-    );
+    const buttonClick = calls.find((c) => c.method === 'play' && c.name === 'button-click');
+    assert.ok(buttonClick, 'button-click sound should be played when clicking start button');
 
     /**
      * The selection callback should be invoked exactly once with the
@@ -240,7 +207,7 @@ describe('CharacterSelectSceneController (node:test + jsdom)', () => {
     assert.equal(
       picked[0].id,
       controller.selectedCharacter.id,
-      'callback should receive the selected character',
+      'callback should receive the selected character'
     );
   });
 });

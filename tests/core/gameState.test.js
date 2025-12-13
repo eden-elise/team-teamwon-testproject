@@ -74,26 +74,17 @@ describe('GameState (unit)', () => {
     it('initializes a new save for a valid character and persists it', () => {
       gs.startNewGame('knight');
 
-      assert.ok(
-        gs.currentSaveData,
-        'currentSaveData should be created after startNewGame',
-      );
-      assert.ok(
-        gs.characterEntity,
-        'characterEntity should be hydrated after startNewGame',
-      );
+      assert.ok(gs.currentSaveData, 'currentSaveData should be created after startNewGame');
+      assert.ok(gs.characterEntity, 'characterEntity should be hydrated after startNewGame');
 
       const raw = localStorage.getItem(gs.saveKey);
-      assert.ok(
-        raw,
-        'save should be persisted to localStorage after startNewGame',
-      );
+      assert.ok(raw, 'save should be persisted to localStorage after startNewGame');
 
       const parsed = JSON.parse(raw);
       assert.strictEqual(
         parsed.hero.classId,
         'knight',
-        'persisted save should contain the chosen classId',
+        'persisted save should contain the chosen classId'
       );
     });
 
@@ -107,19 +98,16 @@ describe('GameState (unit)', () => {
       try {
         gs.startNewGame('not-a-class');
 
-        assert.ok(
-          errorCalls.length > 0,
-          'console.error should be called for unknown class',
-        );
+        assert.ok(errorCalls.length > 0, 'console.error should be called for unknown class');
         assert.strictEqual(
           gs.currentSaveData,
           null,
-          'currentSaveData should remain null for invalid class',
+          'currentSaveData should remain null for invalid class'
         );
         assert.strictEqual(
           gs.characterEntity,
           null,
-          'characterEntity should remain null for invalid class',
+          'characterEntity should remain null for invalid class'
         );
       } finally {
         console.error = origError;
@@ -142,29 +130,26 @@ describe('GameState (unit)', () => {
       assert.strictEqual(
         persisted.hero.currentHP,
         5,
-        'persisted currentHP should match entity after saveGame',
+        'persisted currentHP should match entity after saveGame'
       );
       assert.deepStrictEqual(
         persisted.hero.items,
         gs.characterEntity.items,
-        'persisted items should match entity items',
+        'persisted items should match entity items'
       );
 
       // Create a new GameState and load from storage
       const gs2 = new GameState();
       const loaded = gs2.loadGame();
-      assert.ok(
-        loaded,
-        'loadGame should return the parsed save data when present',
-      );
+      assert.ok(loaded, 'loadGame should return the parsed save data when present');
       assert.ok(
         gs2.characterEntity,
-        'hydrateCharacter should have created characterEntity on load',
+        'hydrateCharacter should have created characterEntity on load'
       );
       assert.strictEqual(
         gs2.currentSaveData.hero.currentHP,
         5,
-        'loaded save currentHP should match persisted value',
+        'loaded save currentHP should match persisted value'
       );
     });
 
@@ -172,22 +157,18 @@ describe('GameState (unit)', () => {
       // Both currentSaveData and characterEntity are null by default
       assert.doesNotThrow(
         () => gs.saveGame(),
-        'saveGame should not throw when there is no save/character',
+        'saveGame should not throw when there is no save/character'
       );
       assert.strictEqual(
         localStorage.getItem(gs.saveKey),
         null,
-        'saveGame should not write to localStorage when nothing to save',
+        'saveGame should not write to localStorage when nothing to save'
       );
     });
 
     it('loadGame returns null when no save exists', () => {
       const result = gs.loadGame();
-      assert.strictEqual(
-        result,
-        null,
-        'loadGame should return null when no save in localStorage',
-      );
+      assert.strictEqual(result, null, 'loadGame should return null when no save in localStorage');
     });
 
     it('loadGame handles corrupted JSON gracefully', () => {
@@ -201,15 +182,8 @@ describe('GameState (unit)', () => {
         localStorage.setItem(gs.saveKey, '{ not valid json');
         const result = gs.loadGame();
 
-        assert.strictEqual(
-          result,
-          null,
-          'loadGame should return null for corrupted JSON',
-        );
-        assert.ok(
-          errorCalls.length > 0,
-          'console.error should be called when JSON parse fails',
-        );
+        assert.strictEqual(result, null, 'loadGame should return null for corrupted JSON');
+        assert.ok(errorCalls.length > 0, 'console.error should be called when JSON parse fails');
       } finally {
         console.error = origError;
       }
@@ -225,19 +199,19 @@ describe('GameState (unit)', () => {
       assert.strictEqual(
         persisted.world.currentScene,
         'introScene',
-        'setCurrentScene should update persisted save',
+        'setCurrentScene should update persisted save'
       );
     });
 
     it('does nothing when no save exists', () => {
       assert.doesNotThrow(
         () => gs.setCurrentScene('sceneX'),
-        'setCurrentScene should not throw without save',
+        'setCurrentScene should not throw without save'
       );
       assert.strictEqual(
         localStorage.getItem(gs.saveKey),
         null,
-        'no save should be persisted when none existed',
+        'no save should be persisted when none existed'
       );
     });
   });
@@ -250,16 +224,16 @@ describe('GameState (unit)', () => {
 
       assert.ok(
         meta && typeof meta === 'object',
-        'getSaveMetadata should return metadata object when save exists',
+        'getSaveMetadata should return metadata object when save exists'
       );
       assert.ok(
         full && typeof full === 'object',
-        'getFullSaveData should return full save object when save exists',
+        'getFullSaveData should return full save object when save exists'
       );
       assert.strictEqual(
         full.hero.classId,
         'archer',
-        'full save should contain the correct classId',
+        'full save should contain the correct classId'
       );
     });
 
@@ -267,12 +241,12 @@ describe('GameState (unit)', () => {
       assert.strictEqual(
         gs.getSaveMetadata(),
         null,
-        'getSaveMetadata should return null with no save',
+        'getSaveMetadata should return null with no save'
       );
       assert.strictEqual(
         gs.getFullSaveData(),
         null,
-        'getFullSaveData should return null with no save',
+        'getFullSaveData should return null with no save'
       );
     });
 
@@ -282,16 +256,8 @@ describe('GameState (unit)', () => {
       const meta = gs.getSaveMetadata();
       const full = gs.getFullSaveData();
 
-      assert.strictEqual(
-        meta,
-        null,
-        'getSaveMetadata should return null when JSON is corrupted',
-      );
-      assert.strictEqual(
-        full,
-        null,
-        'getFullSaveData should return null when JSON is corrupted',
-      );
+      assert.strictEqual(meta, null, 'getSaveMetadata should return null when JSON is corrupted');
+      assert.strictEqual(full, null, 'getFullSaveData should return null when JSON is corrupted');
     });
   });
 
@@ -300,18 +266,11 @@ describe('GameState (unit)', () => {
       const save = createNewSave('knight', { ATTACK: 1 }, 10, []);
       const ok = gs.loadFromFile(save);
 
-      assert.strictEqual(
-        ok,
-        true,
-        'loadFromFile should return true for valid save object',
-      );
-      assert.ok(
-        gs.currentSaveData,
-        'currentSaveData should be set after loadFromFile',
-      );
+      assert.strictEqual(ok, true, 'loadFromFile should return true for valid save object');
+      assert.ok(gs.currentSaveData, 'currentSaveData should be set after loadFromFile');
       assert.ok(
         localStorage.getItem(gs.saveKey),
-        'loaded save should be persisted to localStorage',
+        'loaded save should be persisted to localStorage'
       );
     });
 
@@ -329,11 +288,11 @@ describe('GameState (unit)', () => {
         assert.strictEqual(
           ok,
           false,
-          'loadFromFile should return false for invalid save structure',
+          'loadFromFile should return false for invalid save structure'
         );
         assert.ok(
           errorCalls.length > 0,
-          'console.error should be called for invalid save structure',
+          'console.error should be called for invalid save structure'
         );
       } finally {
         console.error = origError;
@@ -363,15 +322,12 @@ describe('GameState (unit)', () => {
         assert.strictEqual(
           ok,
           true,
-          'loadFromFile should return true even if hydrate logs an error (per implementation)',
+          'loadFromFile should return true even if hydrate logs an error (per implementation)'
         );
-        assert.ok(
-          gs.currentSaveData,
-          'currentSaveData should be set even if hydrate failed',
-        );
+        assert.ok(gs.currentSaveData, 'currentSaveData should be set even if hydrate failed');
         assert.ok(
           errorCalls.length > 0,
-          'console.error should be called when hydrate fails for unknown class',
+          'console.error should be called when hydrate fails for unknown class'
         );
       } finally {
         console.error = origError;
@@ -382,26 +338,23 @@ describe('GameState (unit)', () => {
   describe('clearSave()', () => {
     it('removes save from localStorage and resets state', () => {
       gs.startNewGame('knight');
-      assert.ok(
-        localStorage.getItem(gs.saveKey),
-        'precondition: save should exist',
-      );
+      assert.ok(localStorage.getItem(gs.saveKey), 'precondition: save should exist');
 
       gs.clearSave();
       assert.strictEqual(
         localStorage.getItem(gs.saveKey),
         null,
-        'clearSave should remove persisted save',
+        'clearSave should remove persisted save'
       );
       assert.strictEqual(
         gs.currentSaveData,
         null,
-        'currentSaveData should be null after clearSave',
+        'currentSaveData should be null after clearSave'
       );
       assert.strictEqual(
         gs.characterEntity,
         null,
-        'characterEntity should be null after clearSave',
+        'characterEntity should be null after clearSave'
       );
     });
   });
@@ -410,7 +363,7 @@ describe('GameState (unit)', () => {
     it('is an instance of GameState and independent from new instances', () => {
       assert.ok(
         gameState instanceof GameState,
-        'exported gameState should be an instance of GameState',
+        'exported gameState should be an instance of GameState'
       );
 
       // Mutate singleton and verify new instance not polluted
@@ -419,7 +372,7 @@ describe('GameState (unit)', () => {
       assert.strictEqual(
         fresh.currentSaveData,
         null,
-        'new GameState should start with null save even if singleton has one',
+        'new GameState should start with null save even if singleton has one'
       );
     });
   });
